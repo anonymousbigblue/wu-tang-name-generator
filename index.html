@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#15120f"><title>Wu-Tang Name Generator — The Name Chamber</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+:root{--ink:#080808;--paper:#ffd400;--red:#080808;--gold:#ffd400;--green:#080808}*{box-sizing:border-box}body{margin:0;background:#ffd400;color:#080808;font-family:'Space Grotesk',sans-serif;min-height:100vh;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E")}header{border-bottom:4px solid #080808;padding:18px clamp(20px,5vw,76px);display:flex;justify-content:space-between;align-items:center;font:500 11px 'DM Mono',monospace;letter-spacing:.13em;text-transform:uppercase;background:#ffd400}.brand{display:flex;gap:12px;align-items:center;font-family:'Archivo Black',sans-serif;font-size:14px;letter-spacing:.04em;text-transform:uppercase}.header-mark{width:58px;height:42px;object-fit:contain;image-rendering:pixelated;background:#080808;box-shadow:3px 3px 0 #bd8d00}main{max-width:1120px;margin:auto;padding:clamp(48px,9vh,104px) 24px 60px}.eyebrow{color:#080808;font:500 12px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.2em}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}h1{font:clamp(54px,8vw,104px)/.86 'Archivo Black',sans-serif;letter-spacing:-.065em;text-transform:uppercase;margin:22px 0 20px}h1 span{color:#080808;display:block;text-shadow:4px 4px 0 #f4a900}.intro{max-width:430px;color:#26210c;font-size:16px;line-height:1.65}.stamp{font:500 10px 'DM Mono';border:2px solid #080808;display:inline-block;padding:9px 12px;margin-top:10px;transform:rotate(-3deg);color:var(--green)}.machine{background:#fff1ad;color:var(--ink);padding:clamp(24px,4vw,44px);position:relative;box-shadow:10px 10px 0 #080808;transform:rotate(1deg);border:3px solid #080808}.machine:before{content:'OFFICIAL-ISH';position:absolute;right:18px;top:16px;color:#a39b88;font:10px 'DM Mono';letter-spacing:.12em}.machine label{font:500 10px 'DM Mono';text-transform:uppercase;letter-spacing:.14em;display:block;margin:0 0 12px}.machine input{font:600 17px 'Space Grotesk';width:100%;background:transparent;border:0;border-bottom:2px solid #15120f;padding:10px 0 13px;outline:none;color:var(--ink)}.machine input::placeholder{color:#9c9583}.flavor{display:flex;align-items:center;justify-content:space-between;margin:24px 0 22px;font:500 10px 'DM Mono';text-transform:uppercase;letter-spacing:.11em}.switch{display:flex;gap:5px}.switch button{font:500 10px 'DM Mono';background:transparent;border:1px solid #15120f;padding:8px 10px;cursor:pointer}.switch button.active{background:var(--ink);color:var(--paper)}.go{width:100%;background:#080808;border:0;color:#ffd400;padding:10px;font:16px 'Archivo Black';text-transform:uppercase;letter-spacing:.02em;cursor:pointer;transition:transform .15s,background .15s;display:flex;align-items:center;justify-content:center;gap:12px}.go img{width:60px;height:42px;object-fit:cover;image-rendering:pixelated;border:2px solid #ffd400;flex:0 0 auto}.go:hover{transform:translateY(-3px);background:#292929}.go:active{transform:translateY(0)}.result{min-height:123px;padding:23px 0 4px}.result small{font:10px 'DM Mono';letter-spacing:.16em;text-transform:uppercase;color:#77705e}.name{font:clamp(28px,4vw,43px)/1.08 'Archivo Black';margin-top:9px;letter-spacing:-.04em}.name .line{display:block}.sub{font:11px 'DM Mono';color:#77705e;margin-top:10px}.actions{display:flex;gap:9px;margin-top:15px}.mini{border:1px solid #15120f;background:transparent;padding:9px 12px;font:10px 'DM Mono';text-transform:uppercase;cursor:pointer}.mini:hover{background:#e2dac5}.divider{height:3px;background:#080808;margin:82px 0 24px}.bottom{display:flex;justify-content:space-between;align-items:center;color:#30270b;font:10px 'DM Mono';letter-spacing:.08em;text-transform:uppercase}.bottom strong{color:#080808;font-weight:700}.spark{position:absolute;z-index:-1;color:#ffffff12;font:180px 'Archivo Black';right:-25px;top:-52px;transform:rotate(12deg)}@media(max-width:760px){.hero{grid-template-columns:1fr;gap:44px}main{padding-top:55px}.machine{max-width:560px;width:calc(100% - 10px);margin-left:2px}.divider{margin-top:68px}header .edition{display:none}}
+
+
+.loading{position:fixed;z-index:20;inset:0;background:#000;color:#ffd400;display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .12s;image-rendering:pixelated}
+.loading.on{opacity:1;visibility:visible}
+.loading:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 17% 22%,#fff 0 3px,transparent 4px),radial-gradient(circle at 82% 18%,#fff 0 4px,transparent 5px),radial-gradient(circle at 90% 76%,#fff 0 3px,transparent 4px),radial-gradient(circle at 69% 87%,#fff 0 4px,transparent 5px),radial-gradient(circle at 35% 73%,#fff 0 2px,transparent 3px)}
+.loader-box{position:absolute;left:0;right:0;bottom:12vh;text-align:center;padding:24px}
+.loader-title{font:clamp(11px,2vw,17px)/1.8 'Press Start 2P',monospace;color:#ffe866}
+.loading-copy{font:20px 'VT323',monospace;letter-spacing:.06em;color:#ffdc42;margin-top:12px}
+.loader-gif{position:absolute;left:50%;top:50%;width:min(100vw,1750px);height:auto;max-height:none;object-fit:contain;transform:translate(-50%,-50%);image-rendering:pixelated}
+@media(prefers-reduced-motion:reduce){.bar i{animation:none}}
+
+/* 8-bit arcade skin */
+body,header,.machine,.stamp,.go,.switch button,.mini{font-family:'VT323',monospace;letter-spacing:.02em}
+.brand,.eyebrow,.machine label,.flavor,.result small,.sub,.mini,.bottom,.edition{font-family:'VT323',monospace;font-size:17px;letter-spacing:.04em}
+h1,.name,.go{font-family:'Press Start 2P',monospace;letter-spacing:0;text-transform:uppercase}
+h1{font-size:clamp(27px,5vw,56px);line-height:1.4;letter-spacing:-.04em}
+.name{font-size:clamp(15px,2.3vw,24px);line-height:1.7;overflow-wrap:anywhere}
+body{background-color:#ffd400;background-image:linear-gradient(90deg,#0808080b 1px,transparent 1px),linear-gradient(#0808080b 1px,transparent 1px);background-size:8px 8px}
+.machine{transform:none;border:4px solid #080808;box-shadow:8px 8px 0 #080808}
+.machine:before{font-family:'VT323',monospace;font-size:16px;color:#685400}
+.go{font-size:14px;line-height:1.7;border:4px solid #080808;box-shadow:4px 4px 0 #bd8d00;padding:8px;image-rendering:pixelated}
+.go:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #bd8d00}
+.go:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #bd8d00}
+.go img,.header-mark{image-rendering:pixelated;image-rendering:crisp-edges}
+.switch button,.mini{border:3px solid #080808;box-shadow:3px 3px 0 #bd8d00;font-size:15px}
+.switch button.active{background:#080808;color:#ffd400}
+.stamp{border:3px solid #080808;color:#080808;transform:rotate(-3deg);font-size:16px}
+.result{min-height:150px}
+
+
+/* outlined arcade-game layout inspired by the reference */
+header{border-top:4px solid #080808;border-bottom:4px solid #080808;}
+main{border-left:4px solid #080808;border-right:4px solid #080808;min-height:calc(100vh - 88px);position:relative;}
+.hero{gap:0;border:4px solid #080808;grid-template-columns:1fr 1fr;align-items:stretch;background:#ffd400;box-shadow:8px 8px 0 #080808;}
+.hero>div:first-child{padding:clamp(22px,4vw,44px);border-right:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;}
+.hero .machine{margin:20px 20px 20px 0;align-self:center;}
+.eyebrow{display:inline-block;border:2px solid #080808;padding:7px 10px;background:#f2ba00;}
+.machine{width:calc(100% - 20px);}
+.divider{display:none}
+.bottom{border:4px solid #080808;margin-top:24px;padding:12px 16px;background:#f2ba00;gap:10px}
+.stamp{background:#ffd400}
+@media(max-width:760px){main{border:0;padding-left:16px;padding-right:16px}.hero{grid-template-columns:1fr}.hero>div:first-child{border-right:0;border-bottom:4px solid #080808}.hero .machine{margin:20px auto 24px}.bottom{flex-direction:column;align-items:flex-start}}
+
+.bottom strong{color:#080808!important}
+</style></head>
+<body><header><div class="brand"><img class="header-mark" src="wu-mark.png" alt="Wu-Tang logo"><span>Wu-Tang Name Generator</span></div><span class="edition">Dept. of Excessive Names · Est. Never</span></header>
+
+<div id="loading" class="loading" aria-hidden="true"><img class="loader-gif" src="wu-loader.gif" alt="Pixel Wu-Tang logo with an animated yellow trail"><div class="loader-box"><div class="loader-title">CONSULTING THE NAME COUNCIL</div><div id="loading-copy" class="loading-copy">COUNTING SYLLABLES…</div></div></div>
+<main><section class="hero"><div><div class="eyebrow">BIG INTRODUCTION ENERGY. QUESTIONABLE SPELLING.</div><h1>Protect Ya Neck.<span>Rename Ya Self.</span></h1><p class="intro">Forged in the basement. Approved by no abbot. Feared by the DMV.</p><div class="stamp">100% fictional · 0% legal advice</div></div>
+<div class="machine"><div class="spark">✳</div><div class="flavor"><span>Choose your destiny</span><div class="switch"><button class="active" data-mode="chaos">CHAOS</button><button data-mode="rhythm">RHYTHM</button><button data-mode="triple">THREE-DEEP</button></div></div><button class="go" id="generate"><img src="wu-mark.png" alt="">Generate Name</button><div class="result" aria-live="polite"><small id="caption">Ready for a name.</small><div class="name" id="result">Your legend goes here.</div><div class="sub" id="sub">No name needed. Hit generate for pure nonsense.</div><div class="actions" id="actions" hidden><button class="mini" id="copy">Copy name</button><button class="mini" id="again">Again, immediately</button></div></div></div></section>
+<div class="divider"></div><footer class="bottom"><span>Built for entirely fictional legends</span><span>Sound the <strong>dramatic foghorn</strong> in your imagination</span></footer></main>
+<script>
+const twoNames=['Flextavious Crumplejack','Z’Quavion Bananabuck','Trevonious Flapdoodle','J’Vontae Wobblequack','De’Marquell Pumpernickle','Quavontrell Jambizzle','Shavonté Pompaflair','Vondrellious Snickerdash','T’Kavious Plunderflap','Boudreaux Blunderbop','Xavious Gadzookle','Jamarian McWiggleton','Jabari Bananabazooka','Marquis Tacklewhump','J’Darius Flapjackal','K’Zavious Fumblewhistle','L’Ravion Cranklebeak','Thibodeaux Tumbleflap','Zantravious Blippity-Bop','D’Quell Spanglebucket'];
+const threeNames=['Trevonious Tanglefoot McFizzle','Boudreaux Beignet Blunderbop','De’Quell Dazzlefax Von Fumble','Jamarion Jambon Jukebox','Flextavious Flapjack Fandango','Quavontrell Quizzleton Quackaboom','T’Kavious Tacklewhump Taterdash','Xavious Gadzookle von Wiggle','Shavonté Pompaflair Pumpernickle','Z’Quavion Bananabuck Blippity-Bop'];
+const rhythmNames=['Flextavious Crumplejack','Z’Quavion Bananabuck','Trevonious Flapdoodle','J’Vontae Wobblequack','De’Marquell Pumpernickle','Quavontrell Jambizzle','Shavonté Pompaflair','Vondrellious Snickerdash','T’Kavious Plunderflap','Zantravious Blippity-Bop'];
+let mode='chaos',previous='';const $=id=>document.getElementById(id);
+document.querySelectorAll('.switch button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;document.querySelectorAll('.switch button').forEach(x=>x.classList.toggle('active',x===b))}));
+function generate(){const pool=mode==='triple'?threeNames:mode==='rhythm'?rhythmNames:twoNames;let name=pool[Math.floor(Math.random()*pool.length)];if(name===previous)name=pool[(pool.indexOf(name)+1)%pool.length];previous=name;const parts=name.split(' ');$('caption').textContent='THE NAME IS SUMMONED.';$('result').innerHTML=parts.map(x=>`<span class="line">${x}</span>`).join('');$('sub').textContent=['Said with a straight face.','Announcer needs a water break.','Three syllables past reasonable.','The crowd has questions. The name has answers.'][Math.floor(Math.random()*4)];$('actions').hidden=false}
+const loading=$('loading'),loadCopy=$('loading-copy');const lines=['COUNTING SYLLABLES…','POLISHING THE ALIAS…','ASKING THE DMV TO MIND ITS BUSINESS…','ADDING UNNECESSARY DRAMA…'];function theatricalGenerate(){loadCopy.textContent=lines[Math.floor(Math.random()*lines.length)];loading.classList.add('on');loading.setAttribute('aria-hidden','false');setTimeout(()=>{loading.classList.remove('on');loading.setAttribute('aria-hidden','true');generate()},1250)}$('generate').addEventListener('click',theatricalGenerate);$('again').addEventListener('click',theatricalGenerate);setTimeout(()=>{loading.classList.add('on');setTimeout(()=>{loading.classList.remove('on');loading.setAttribute('aria-hidden','true')},1250)},100);$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(previous);$('copy').textContent='Copied!';setTimeout(()=>$('copy').textContent='Copy name',1100)}catch{$('copy').textContent='Copy name manually';setTimeout(()=>$('copy').textContent='Copy name',1500)}});
+</script></body></html>
+
+
+
+
+
+
+
+
+
+
